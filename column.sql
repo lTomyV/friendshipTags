@@ -1,1 +1,0 @@
-ALTER TABLE `players` ADD COLUMN `friends` TEXT NOT NULL DEFAULT '{}';
