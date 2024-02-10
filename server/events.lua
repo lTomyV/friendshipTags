@@ -6,7 +6,7 @@ AddEventHandler('friendshipTags:addFriend', function(fuente, tag, apodo)
     local _source = fuente
     local player = QBCore.Functions.GetPlayer(_source)
     local playerCitizenId = player.PlayerData.citizenid
-    local target = QBCore.Functions.GetPlayerByCitizenId(getSourceFromTag(tag))
+    local target = QBCore.Functions.GetPlayer(getSourceFromTag(tag))
 
     if target == nil then
         TriggerClientEvent('QBCore:Notify', _source, Config.messages.player_not_online, 'error')
@@ -30,13 +30,14 @@ AddEventHandler('friendshipTags:addFriend', function(fuente, tag, apodo)
         return
     end
 
-    MySQL.Async.execute("INSERT INTO friendships (creator, target, nickname) VALUES (@creator, @target, @nickname)", {
+    MySQL.Async.execute("INSERT INTO friendships (creator, target, nick) VALUES (@creator, @target, @nick)", {
         ['@creator'] = playerCitizenId,
         ['@target'] = targetCitizenId,
-        ['@nickname'] = apodo
+        ['@nick'] = apodo
     }, function(rowsChanged)
         if rowsChanged > 0 then
             TriggerClientEvent('QBCore:Notify', _source, Config.messages.friend_added, 'success')
+            TriggerClientEvent('friendshipTags:friendOnline', _source, target.source, apodo)
         else
             TriggerClientEvent('QBCore:Notify', _source, Config.messages.error_adding_friend, 'error')
         end

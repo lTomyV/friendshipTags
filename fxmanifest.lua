@@ -8,13 +8,15 @@ shared_scripts {
 }
 
 client_scripts {
-    'client/cl.lua',
+    'client/main.lua',
+    'client/events.lua',
     'client/functions.lua'
 }
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
-    'server/sv.lua',
+    'server/callbacks.lua',
     'server/commands.lua',
-    'server/functions.lua'
+    'server/functions.lua',
+    'server/events.lua'
 }
